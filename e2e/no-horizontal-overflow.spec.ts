@@ -5,17 +5,6 @@ import { test, expect } from "@playwright/test";
 // at any of these common phone/tablet/desktop widths.
 const WIDTHS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
 
-// Suppress the one-time welcome modal so it never locks scrolling mid-measurement.
-test.beforeEach(async ({ context }) => {
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("izabelin:announce:sasiedzka-pomoc:v1", "1");
-    } catch {
-      /* ignore */
-    }
-  });
-});
-
 for (const width of WIDTHS) {
   test(`no horizontal overflow at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

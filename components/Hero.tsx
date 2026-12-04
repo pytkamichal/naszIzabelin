@@ -86,6 +86,7 @@ export function Hero() {
       <FieldForest className="absolute inset-0 h-full w-full" />
 
       <div aria-hidden className="autumn-landscape pointer-events-none absolute inset-0" />
+      <div aria-hidden className="winter-landscape pointer-events-none absolute inset-0" />
 
       {/* Hero photo (falls back to the illustration above if missing).
           Slow Ken Burns drift; the keyframes carry the scaleX(-1) mirror. */}
@@ -246,6 +247,7 @@ export function Hero() {
 
         <h1 className="mt-6 max-w-4xl font-serif text-5xl font-semibold leading-[1.02] tracking-tight text-cream drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)] sm:text-6xl lg:text-7xl">
           <span className="hero-standard-copy"><AccentedHeading text={village.heroHeading} /></span>
+          <span className="winter-only">Zima w <em>Izabelinie.</em></span>
           <span className="autumn-heading">
             <span>Izabelin<span className="autumn-heading-dot">.</span></span>
             <em>Dobrze tu być.</em>
@@ -254,6 +256,7 @@ export function Hero() {
 
         <p className="hero-lead mt-8 max-w-2xl text-base leading-relaxed text-cream/85 drop-shadow-sm sm:text-lg">
           <span className="hero-standard-copy">{village.heroLead}</span>
+          <span className="winter-only">Witaj na stronie mieszkańców. Sprawdź, co dzieje się w naszej wsi i w czym możesz pomóc sąsiadom.</span>
           <span className="autumn-only">Wśród mazowieckich lasów i pól jest nasze miejsce.
             Mała wieś, bliscy sąsiedzi i sprawy, które nas łączą.
             Witaj na stronie mieszkańców Izabelina.</span>
@@ -262,6 +265,11 @@ export function Hero() {
         <div className="autumn-actions">
           <a href="#o-wsi" className="autumn-primary-link">Poznaj naszą wieś <Icon name="arrow-right" className="h-4 w-4" /></a>
           <a href="#kalendarz" className="autumn-secondary-link">Co słychać w okolicy <span aria-hidden>↗</span></a>
+        </div>
+
+        <div className="winter-actions">
+          <a href="#kalendarz"><Icon name="calendar" className="h-4 w-4" /> Kalendarz wsi</a>
+          <a href="#sasiedzka-pomoc">Pomoc sąsiedzka <Icon name="arrow-right" className="h-4 w-4" /></a>
         </div>
 
         {/* Village motto */}

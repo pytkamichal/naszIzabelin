@@ -22,9 +22,10 @@ type Season = (typeof SEASONS)[number];
  * Runs public/season-init.js exactly as a browser would, with the clock fixed
  * to `date`, and returns whatever it set on <html>.
  */
-function seasonOn(date: Date): string | undefined {
+function seasonOn(date: Date, location?: URL): string | undefined {
   const attrs: Record<string, string> = {};
   const documentStub = {
+    location,
     documentElement: {
       setAttribute: (name: string, value: string) => {
         attrs[name] = value;
@@ -43,6 +44,13 @@ function seasonOn(date: Date): string | undefined {
 }
 
 describe("season-init.js — calendar rollover", () => {
+  it("previews winter only when requested on a loopback address", () => {
+    const november = new Date(2026, 10, 26);
+    expect(seasonOn(november, new URL("http://127.0.0.1/?podglad=zima"))).toBe("winter");
+    expect(seasonOn(november, new URL("http://127.0.0.1/"))).toBe("autumn");
+    expect(seasonOn(november, new URL("https://example.org/?podglad=zima"))).toBe("autumn");
+  });
+
   it("server-renders autumn immediately while the calendar script keeps later rollovers automatic", () => {
     expect(ROOT_LAYOUT).toContain('data-season="autumn"');
     expect(ROOT_LAYOUT).toContain('src="/season-init.js"');
@@ -191,7 +199,7 @@ describe("globals.css — season token blocks", () => {
   it.each([
     ["spring", "#123a24"],
     ["autumn", "#2b150d"],
-    ["winter", "#0c1a17"],
+    ["winter", "#101f34"],
   ] as const)("%s uses the specified pine-950 %s", (season, hex) => {
     expect(seasonBlock(season)!).toContain(`--color-pine-950: ${hex}`);
   });

@@ -4,16 +4,6 @@ import { test, expect } from "@playwright/test";
 // clipped or overlap itself at any of these widths.
 const WIDTHS = [320, 360, 375, 390, 414, 430, 768, 1024, 1280, 1440];
 
-test.beforeEach(async ({ context }) => {
-  await context.addInitScript(() => {
-    try {
-      localStorage.setItem("izabelin:announce:sasiedzka-pomoc:v1", "1");
-    } catch {
-      /* ignore */
-    }
-  });
-});
-
 for (const width of WIDTHS) {
   test(`navbar renders fully (not clipped) at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });

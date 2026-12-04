@@ -9,6 +9,14 @@
     var m = new Date().getMonth();
     var s =
       m <= 1 || m === 11 ? "winter" : m <= 4 ? "spring" : m <= 7 ? "summer" : "autumn";
+    var location = document.location;
+    if (
+      location &&
+      ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) &&
+      new URLSearchParams(location.search).get("podglad") === "zima"
+    ) {
+      s = "winter";
+    }
     document.documentElement.setAttribute("data-season", s);
   } catch (e) {}
 })();

@@ -20,7 +20,7 @@ const SEASONS: Array<{
   { season: "spring", date: [2026, 3, 15], pine950: "#123a24", layer: ".hero-petals" },
   { season: "summer", date: [2026, 6, 15], pine950: "#0c1d12", layer: ".hero-fireflies" },
   { season: "autumn", date: [2026, 9, 15], pine950: "#2b150d", layer: ".hero-leaves" },
-  { season: "winter", date: [2026, 11, 15], pine950: "#0c1a17", layer: ".hero-snow" },
+  { season: "winter", date: [2026, 11, 15], pine950: "#101f34", layer: ".hero-snow" },
 ];
 
 const ALL_LAYERS = [
@@ -57,17 +57,6 @@ async function freezeClock(page: Page, [y, m, d]: [number, number, number]) {
   );
 }
 
-/** Suppress the one-time welcome modal (it locks scrolling). */
-async function suppressWelcomeModal(page: Page) {
-  await page.addInitScript(() => {
-    try {
-      localStorage.setItem("izabelin:announce:sasiedzka-pomoc:v1", "1");
-    } catch {
-      /* ignore */
-    }
-  });
-}
-
 async function gotoSeason(
   page: Page,
   date: [number, number, number],
@@ -79,7 +68,6 @@ async function gotoSeason(
 ) {
   await page.emulateMedia({ reducedMotion });
   await page.setViewportSize(viewport);
-  await suppressWelcomeModal(page);
   await freezeClock(page, date);
   await page.goto("/", { waitUntil: "load" });
   await page.waitForTimeout(400); // hydration + priority-nav measuring pass

@@ -138,41 +138,41 @@ html[data-season="autumn"] {
   --hero-field-bot: #382416;
 }
 
-/* Winter (Zima) — cozy midnight-pine + lamplight gold + icy blue on snow. */
+/* Winter (Zima) — midnight blue, frost and snow. */
 html[data-season="winter"] {
-  --color-pine-950: #0c1a17;
-  --color-pine-900: #123023;
-  --color-pine-800: #163d2c;
-  --color-pine-700: #1d4f39;
-  --color-pine-600: #256448;
-  --color-pine-500: #2f7d59;
-  --color-pine-400: #4f9a75;
-  --color-pine-300: #7bb597;
-  --color-pine-200: #a8d0bd;
-  --color-pine-100: #d3e6dc;
-  --color-pine-50: #e8f1ec;
+  --color-pine-950: #101f34;
+  --color-pine-900: #182d47;
+  --color-pine-800: #233d59;
+  --color-pine-700: #2d506d;
+  --color-pine-600: #365f7e;
+  --color-pine-500: #426f90;
+  --color-pine-400: #678fad;
+  --color-pine-300: #99b8ce;
+  --color-pine-200: #b9cfdf;
+  --color-pine-100: #d7e5ee;
+  --color-pine-50: #eaf1f7;
 
-  --color-brand-900: #123023;
-  --color-brand-800: #163d2c;
-  --color-brand-700: #1d4f39;
-  --color-brand-600: #256448;
-  --color-brand-500: #2f7d59;
-  --color-brand-400: #4f9a75;
-  --color-brand-300: #7bb597;
-  --color-brand-200: #a8d0bd;
-  --color-brand-100: #d3e6dc;
-  --color-brand-50: #e8f1ec;
+  --color-brand-900: #182d47;
+  --color-brand-800: #233d59;
+  --color-brand-700: #2d506d;
+  --color-brand-600: #365f7e;
+  --color-brand-500: #426f90;
+  --color-brand-400: #678fad;
+  --color-brand-300: #99b8ce;
+  --color-brand-200: #b9cfdf;
+  --color-brand-100: #d7e5ee;
+  --color-brand-50: #eaf1f7;
 
-  --color-gold-300: #f2cd76;
-  --color-gold-400: #e0a531;
-  --color-gold-500: #bd7f1f;
-  --color-gold-600: #8a5f16;
+  --color-gold-300: #c9e6f8;
+  --color-gold-400: #99c7e5;
+  --color-gold-500: #37698a;
+  --color-gold-600: #295370;
 
-  --color-cream: #eef4f2;
+  --color-cream: #f5f8fc;
   --color-sand: #e2ebf1;
   --color-sand-deep: #d0dde6;
   --color-ink: #1b2731;
-  --color-canvas: #eef4f2;
+  --color-canvas: #f5f8fc;
   --color-paper: #e2ebf1;
 
   --color-blood: #c62f2a;
@@ -185,9 +185,9 @@ html[data-season="winter"] {
   --hero-sky-mid: #d3dee6;
   --hero-sky-bot: #e8eef2;
   --hero-sun: #eef3f6;
-  --hero-tree-far: #2f4a40;
-  --hero-tree-near: #1e3a30;
-  --hero-tree-conifer: #16302a;
+  --hero-tree-far: #344b62;
+  --hero-tree-near: #263d53;
+  --hero-tree-conifer: #1c3046;
   --hero-field-top: #eef3f7;
   --hero-field-mid: #dbe6ec;
   --hero-field-bot: #c3d2db;
@@ -607,6 +607,99 @@ html[data-season="autumn"] .autumn-season-mark {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+}
+
+/* Winter postcard. On phones the illustration sits below the copy, keeping
+   both the text and the lit windows visible in a narrow crop. */
+.winter-landscape,
+.winter-only,
+.winter-actions { display: none; }
+
+html[data-season="winter"] .village-hero {
+  min-height: clamp(46rem, 94svh, 62rem);
+  justify-content: center;
+  background-color: var(--color-pine-950);
+}
+
+html[data-season="winter"] .winter-landscape {
+  display: block;
+  background:
+    linear-gradient(90deg, rgb(12 26 48 / 78%), rgb(12 26 48 / 34%) 43%, transparent 70%),
+    url('/winter-village.webp') center / cover no-repeat;
+}
+
+html[data-season="winter"] :is(.hero-standard-copy, .hero-standard-scrim, .hero-mobile-crest,
+  .hero-desktop-crest, .hero-motto, .hero-scroll-cue) { display: none; }
+
+html[data-season="winter"] .hero-content { padding-block: 12rem 5rem; }
+html[data-season="winter"] .hero-region {
+  max-width: 34rem;
+  letter-spacing: 0.16em;
+  color: var(--color-gold-300);
+}
+html[data-season="winter"] .hero-region > span { width: 2.25rem; flex-shrink: 0; }
+html[data-season="winter"] .winter-only { display: block; }
+html[data-season="winter"] h1 .winter-only {
+  font-size: clamp(4rem, 7.7vw, 7.5rem);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  font-weight: 500;
+  color: var(--color-cream);
+}
+.winter-only em { display: block; color: var(--color-gold-300); }
+html[data-season="winter"] .hero-lead { max-width: 27rem; color: var(--color-cream); }
+
+html[data-season="winter"] .winter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem;
+}
+.winter-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-cream);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.winter-actions a:first-child {
+  padding-inline: 1.2rem;
+  border-radius: 0.4rem;
+  color: var(--color-pine-950);
+  background: var(--color-gold-300);
+}
+.winter-actions a:first-child:hover { background: var(--color-cream); }
+.winter-actions a:last-child:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+
+html[data-season="winter"] header > div {
+  background-color: rgb(16 31 52 / 94%);
+  border-color: rgb(160 195 223 / 30%);
+}
+html[data-season="winter"] #o-wsi {
+  border-top: 2px solid var(--color-gold-400);
+  background: linear-gradient(145deg, var(--color-pine-900), var(--color-pine-950));
+}
+html[data-season="winter"] #historia {
+  background: linear-gradient(145deg, var(--color-cream), var(--color-sand));
+}
+
+@media (max-width: 639px) {
+  html[data-season="winter"] .village-hero {
+    min-height: auto;
+    justify-content: start;
+  }
+  html[data-season="winter"] .winter-landscape {
+    background:
+      linear-gradient(to bottom, var(--color-pine-950) 5%, transparent 58%) bottom / 100% 20rem no-repeat,
+      url('/winter-village.webp') 86% bottom / auto 20rem no-repeat, var(--color-pine-950);
+  }
+  html[data-season="winter"] .hero-content { padding-block: 7.5rem 17rem; }
+  html[data-season="winter"] .hero-region { max-width: 22rem; line-height: 1.6; }
+  html[data-season="winter"] .hero-lead { margin-top: 1.1rem; }
+  html[data-season="winter"] .winter-actions { gap: 0.25rem 1rem; margin-top: 1rem; }
 }
 
 /* --- Hero: fireflies over the evening field -------------------------------- */

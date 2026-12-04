@@ -37,7 +37,7 @@ export type NavLink = { href: string; label: string; badge?: string };
 // "Pomoc sąsiedzka" is listed first so the priority nav shows it whenever
 // there's room; on the tightest screens it falls back into the `»` menu.
 export const navLinks: NavLink[] = [
-  { href: "/#sasiedzka-pomoc", label: "Pomoc sąsiedzka", badge: "Nowość" },
+  { href: "/#sasiedzka-pomoc", label: "Pomoc sąsiedzka" },
   { href: "/#aktualnosci", label: "Aktualności" },
   { href: "/#historia", label: "Historia" },
   { href: "/#miejsca", label: "W okolicy" },
