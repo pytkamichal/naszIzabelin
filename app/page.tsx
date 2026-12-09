@@ -7,6 +7,7 @@ import { CalendarBoard } from "@/components/CalendarBoard";
 import { Investments } from "@/components/Investments";
 import { Transport } from "@/components/Transport";
 import { Waste } from "@/components/Waste";
+import { WasteScheduleNotice } from "@/components/WasteScheduleNotice";
 import { Contacts } from "@/components/Contacts";
 import { NeighborHelp } from "@/components/NeighborHelp";
 import { Footer } from "@/components/Footer";
@@ -60,6 +61,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <Header />
+      <WasteScheduleNotice />
       <main className="relative z-10 flex-1">
         <Hero />
         <VillageStats />

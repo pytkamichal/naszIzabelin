@@ -3,10 +3,11 @@ import {
   wasteBags,
   wasteKindLabels,
   wasteLocalities,
-  wasteOperator,
+  wasteOperators2027,
   wastePutOutBy,
   wasteRejon,
-  wasteSourceUrl,
+  wasteSource2026,
+  wasteScheduleDownload,
   type WasteKind,
 } from "@/data/waste";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -23,10 +24,17 @@ export function Waste() {
           index="07"
           eyebrow="Gospodarka odpadami"
           icon="🗑️"
-          title="Wywóz śmieci 2026"
-          description={`Izabelin należy do rejonu „${wasteRejon}". Worki wystaw w dniu odbioru do godziny ${wastePutOutBy}. Wszystkie terminy znajdziesz w kalendarzu wydarzeń.`}
+          title="Wywóz śmieci"
+          description={`Izabelin · ${wasteRejon}. Worki wystaw w dniu odbioru do godziny ${wastePutOutBy}. Wszystkie terminy znajdziesz w kalendarzu wydarzeń.`}
         />
 
+        <a
+          href={wasteScheduleDownload}
+          download
+          className="mb-6 inline-flex rounded-full bg-pine-800 px-5 py-3 text-sm font-bold text-cream hover:bg-pine-700"
+        >
+          Pobierz harmonogram na 2027 rok (JPG)
+        </a>
         <WasteNextPickup />
 
         {/* Subskrypcja kalendarza odpadów */}
@@ -86,33 +94,28 @@ export function Waste() {
 
           <div className="rounded-2xl border border-ink/10 bg-sand p-6">
             <h3 className="text-xs font-extrabold uppercase tracking-[0.22em] text-pine-700">
-              Wykonawca i kontakt
+              Kontakt w sprawie odbioru w 2027 roku
             </h3>
-            <p className="mt-3 text-sm text-ink/70">{wasteOperator.name}</p>
-            <p className="text-sm text-ink/70">{wasteOperator.address}</p>
-            <p className="mt-1.5 text-sm text-ink/70">
-              tel.{" "}
-              {wasteOperator.phones.map((p, i) => (
-                <span key={p}>
-                  {i > 0 ? ", " : ""}
-                  <a
-                    href={`tel:${p.replace(/\s/g, "")}`}
-                    className="font-semibold text-pine-700 hover:text-pine-800"
-                  >
-                    {p}
-                  </a>
-                </span>
-              ))}
-            </p>
-            <p className="text-sm text-ink/70">
-              e-mail:{" "}
-              <a
-                href={`mailto:${wasteOperator.email}`}
-                className="font-semibold text-pine-700 hover:text-pine-800"
-              >
-                {wasteOperator.email}
-              </a>
-            </p>
+            {wasteOperators2027.map((operator) => (
+              <div key={operator.email} className="mt-3 text-sm text-ink/70">
+                <p className="font-semibold">{operator.bags}</p>
+                <p>{operator.name}</p>
+                <p>
+                  tel.{" "}
+                  {operator.phones.map((phone, i) => (
+                    <span key={phone}>
+                      {i > 0 && ", "}
+                      <a href={`tel:${phone.replace(/\s/g, "")}`} className="font-semibold text-pine-700 hover:underline">
+                        {phone}
+                      </a>
+                    </span>
+                  ))}
+                </p>
+                <a href={`mailto:${operator.email}`} className="font-semibold text-pine-700 hover:underline">
+                  {operator.email}
+                </a>
+              </div>
+            ))}
             <p className="mt-4 text-xs text-ink/50">
               Rejon II: {wasteLocalities.join(", ")}.
             </p>
@@ -120,9 +123,9 @@ export function Waste() {
         </div>
 
         <p className="mt-5 text-sm text-ink/50">
-          Źródło:{" "}
+          Archiwum:{" "}
           <a
-            href={wasteSourceUrl}
+            href={wasteSource2026}
             target="_blank"
             rel="noopener noreferrer"
             className="font-medium text-pine-700 underline underline-offset-2 hover:text-pine-800"
