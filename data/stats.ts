@@ -16,3 +16,9 @@ export const villageStats = {
     url: "https://www.polskawliczbach.pl/wies_Izabelin_jakubow_mazowieckie",
   },
 };
+
+export const villageRegon = {
+  year: 2025,
+  entities: 8,
+  sourceUrl: "https://bdl.stat.gov.pl/api/v1/data/localities/by-unit/071412912082-0673526?var-id=58903&year=2025&format=json",
+};

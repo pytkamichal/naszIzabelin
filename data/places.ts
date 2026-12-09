@@ -7,9 +7,25 @@ export type Place = {
   description: string;
   distance?: string;
   image?: string;
+  sourceUrl?: string;
 };
 
 export const nearbyPlaces: Place[] = [
+  {
+    name: "Plac zabaw w Izabelinie",
+    category: "kids",
+    icon: "🛝",
+    description: "Wiejski plac zabaw na działce nr 53/2 w Izabelinie.",
+    sourceUrl: "https://bip.jakubow.pl/kategorie/65-tablica-ogloszen/artykuly/1504-raport-o-stanie-gminy-za-2025-rok",
+  },
+  {
+    name: "Społeczne Muzeum Konstantego Laszczki w Dobrem",
+    category: "culture",
+    icon: "🏛️",
+    description:
+      "Przy ul. Kościuszki 2 można poznać twórczość rzeźbiarza Konstantego Laszczki. Muzeum pokazuje także swoje zbiory w galerii internetowej.",
+    sourceUrl: "https://muzeumlaszczka.pl/pl/kontakt/",
+  },
   {
     name: "Mińsk Mazowiecki - Muzeum Historii",
     category: "culture",

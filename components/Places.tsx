@@ -86,6 +86,11 @@ function PlaceCard({ place }: { place: Place }) {
         <p className="mt-3 text-sm leading-relaxed text-ink/70">
           {place.description}
         </p>
+        {place.sourceUrl && (
+          <a href={place.sourceUrl} aria-label={`Więcej informacji: ${place.name}`} className="mt-3 inline-block text-sm font-semibold text-pine-700 underline underline-offset-2">
+            Więcej informacji
+          </a>
+        )}
       </div>
     </div>
   );

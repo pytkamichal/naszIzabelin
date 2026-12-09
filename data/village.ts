@@ -12,7 +12,7 @@ export const village = {
 
   // Hero lead paragraph.
   heroLead:
-    "Izabelin to niewielka, spokojna wieś w gminie Jakubów (powiat miński, Mazowsze), położona wśród lasów i pól. Mieszka tu około 90 osób, a nasza społeczność z roku na rok się rozwija. Ta strona to miejsce z najważniejszymi informacjami, ogłoszeniami i sprawami dotyczącymi naszej wsi.",
+    "Izabelin to niewielka, spokojna wieś w gminie Jakubów (powiat miński, Mazowsze), położona wśród lasów i pól. W spisie powszechnym z 2021 roku wieś liczyła 90 mieszkańców. Ta strona to miejsce z najważniejszymi informacjami, ogłoszeniami i sprawami dotyczącymi naszej wsi.",
 
   // Historical information about the village
   history: {

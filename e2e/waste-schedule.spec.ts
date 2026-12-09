@@ -20,9 +20,10 @@ test("first visit in January offers the schedule once", async ({ page }) => {
 
   const notice = page.getByRole("dialog", { name: /Harmonogram odbioru odpadów/ });
   await expect(notice).toBeVisible();
+  await expect(notice.getByRole("button", { name: "Dodaj do kalendarza" })).toBeVisible();
   const download = page.waitForEvent("download");
   await notice.getByRole("link", { name: /Pobierz/ }).click();
-  expect((await download).suggestedFilename()).toBe("harmonogram-odpadow-2027-rejon-ii.jpg");
+  expect((await download).suggestedFilename()).toBe("odpady-izabelin.ics");
   await expect(notice).toBeHidden();
 
   await page.reload();

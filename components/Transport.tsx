@@ -2,7 +2,7 @@ import {
   busDirections,
   busLine,
   busNotes,
-  busValidFrom,
+  busCheckedOn,
   busGpsUrl,
   busSourceUrl,
   transportProvider,
@@ -86,7 +86,7 @@ export function Transport() {
           eyebrow="Komunikacja"
           icon="🚍"
           title={`Rozkład jazdy autobusów ${transportProvider}`}
-          description={`Linia ${busLine} · ważny od ${busValidFrom} Sprawdź, ile czasu zostało do odjazdu na bags-gps.com.pl.`}
+          description={`Odjazdy linii ${busLine} z przystanku Izabelin. Rozkład sprawdzony ${busCheckedOn}`}
           tone="dark"
         />
 
@@ -107,6 +107,13 @@ export function Transport() {
             </div>
           ))}
         </dl>
+
+        <p className="mt-5 text-sm text-cream/70">
+          Kursy w Wigilię, Wielką Sobotę i sylwestra sprawdź w{" "}
+          <a href="https://bags.com.pl/aktualnosci/" className="text-gold-300 underline underline-offset-2">
+            komunikatach BAGS
+          </a>.
+        </p>
 
         <p className="mt-5 text-sm text-cream/45">
           Źródło:{" "}

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { village } from "@/data/village";
-import { villageStats } from "@/data/stats";
+import { villageStats, villageRegon } from "@/data/stats";
 import { SectionHeading } from "./ui/SectionHeading";
 import { AnimatedNumber } from "./ui/AnimatedNumber";
 import { Reveal } from "./ui/Reveal";
@@ -45,7 +45,7 @@ export function VillageStats() {
     {
       key: "growth",
       value: <AnimatedNumber value={s.growthSince1998Pct} prefix="+" suffix="%" />,
-      label: "Wzrost od 1998 r.",
+      label: "Wzrost w latach 1998–2021",
     },
   ];
 
@@ -70,7 +70,7 @@ export function VillageStats() {
             index="01"
             eyebrow="Statystyki"
             title="Wieś w liczbach"
-            description="Nasza wieś według danych spisu powszechnego."
+            description="Ludność Izabelina według Narodowego Spisu Powszechnego z 2021 roku."
             tone="dark"
           />
         </Reveal>
@@ -90,8 +90,14 @@ export function VillageStats() {
           ))}
         </div>
 
-        <p className="mt-14 text-sm text-cream/45">
-          Dane:{" "}
+        <p className="mt-10 text-base text-cream/80">
+          W {villageRegon.year} roku rejestr REGON obejmował {villageRegon.entities} podmiotów gospodarki narodowej w Izabelinie.{" "}
+          <a href={villageRegon.sourceUrl} className="text-gold-300 underline underline-offset-2">
+            Dane GUS dla wsi
+          </a>
+        </p>
+        <p className="mt-4 text-sm text-cream/45">
+          Dane demograficzne:{" "}
           <a
             href={s.source.url}
             target="_blank"

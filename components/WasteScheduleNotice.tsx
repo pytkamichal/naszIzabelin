@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { wasteScheduleDownload } from "@/data/waste";
+import { AddToCalendar } from "./AddToCalendar";
 
 const seenKey = "izabelin:waste-schedule:2027:seen";
 const expiresAt = Date.parse("2027-02-01T00:00:00+01:00");
@@ -36,18 +36,15 @@ export function WasteScheduleNotice() {
         Harmonogram odbioru odpadów na 2027 rok
       </h2>
       <p id="waste-notice-description" className="mt-3 text-sm leading-relaxed text-ink/75">
-        Zapisz terminy odbioru worków, wielkogabarytów i tekstyliów oraz dni
-        otwarcia PSZOK-u. Harmonogram znajdziesz też w sekcji „Wywóz śmieci”.
+        Dodaj terminy odbioru i dni otwarcia PSZOK-u do swojego kalendarza.
+        Możesz subskrybować aktualizacje lub pobrać plik ICS do jednorazowego importu.
       </p>
       <div className="mt-6 flex flex-wrap items-center gap-2">
-        <a
-          href={wasteScheduleDownload}
-          download
-          onClick={() => dialogRef.current?.close()}
-          className="rounded-full bg-pine-800 px-5 py-3 text-sm font-bold text-cream hover:bg-pine-700"
-        >
-          Pobierz harmonogram (JPG)
-        </a>
+        <AddToCalendar
+          path="/odpady.ics"
+          subscribeLabel="Dodaj do kalendarza"
+          onDownload={() => dialogRef.current?.close()}
+        />
         <button
           type="button"
           onClick={() => dialogRef.current?.close()}
