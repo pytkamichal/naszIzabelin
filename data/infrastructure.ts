@@ -7,17 +7,20 @@ export type Amenity = {
   name: string;
   icon: IconName;
   description: string;
+  address?: string;
 };
 
 export const infrastructure: Amenity[] = [
   {
-    name: "Szkoła Podstawowa",
+    name: "Szkoła Podstawowa im. Orła Białego",
+    address: "ul. Szkolna 10, 05-306 Jakubów",
     icon: "school",
     description:
       "Najbliższa placówka oświatowa dla dzieci z Izabelina i okolicznych wsi.",
   },
   {
     name: "Urząd Gminy Jakubów",
+    address: "ul. Mińska 15, 05-306 Jakubów",
     icon: "building",
     description:
       "Siedziba władz gminy — sprawy administracyjne, meldunkowe i urzędowe.",

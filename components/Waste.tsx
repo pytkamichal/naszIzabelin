@@ -28,6 +28,7 @@ export function Waste() {
           description={`Izabelin · ${wasteRejon}. Worki wystaw w dniu odbioru do godziny ${wastePutOutBy}. Wszystkie terminy znajdziesz w kalendarzu wydarzeń.`}
         />
 
+        <WasteNextPickup />
         <a
           href={wasteScheduleDownload}
           download
@@ -35,7 +36,6 @@ export function Waste() {
         >
           Pobierz harmonogram na 2027 rok (JPG)
         </a>
-        <WasteNextPickup />
 
         {/* Subskrypcja kalendarza odpadów */}
         <div className="mb-10 rounded-2xl border border-pine-800/15 bg-pine-50 p-6">

@@ -1,3 +1,10 @@
+"use client";
+
+import { useState } from "react";
+import { nextDepartures } from "@/lib/busDepartures";
+import { formatDayMonthPL } from "@/lib/format";
+import { warsawDate } from "@/lib/localDate";
+import { useVillageClock } from "./useVillageClock";
 import {
   busDirections,
   busLine,
@@ -66,6 +73,9 @@ function DirectionBoard({ direction }: { direction: BusDirection }) {
 }
 
 export function Transport() {
+  const [direction, setDirection] = useState(busDirections[0]);
+  const now = useVillageClock();
+  const upcoming = now && nextDepartures(direction, now);
   return (
     <section
       id="transport"
@@ -90,23 +100,57 @@ export function Transport() {
           tone="dark"
         />
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          {busDirections.map((direction) => (
-            <DirectionBoard key={direction.to} direction={direction} />
+        <div role="group" aria-label="Kierunek jazdy" className="mb-5 inline-flex gap-1 rounded-full bg-white/10 p-1">
+          {busDirections.map((option) => (
+            <button key={option.to} type="button" aria-pressed={option === direction}
+              onClick={() => setDirection(option)}
+              className={`min-h-11 rounded-full px-5 text-sm font-bold ${option === direction ? "bg-gold-300 text-pine-950" : "text-cream hover:bg-white/10"}`}>
+              {option.to}
+            </button>
           ))}
         </div>
 
-        {/* Legenda oznaczeń */}
-        <dl className="mt-8 space-y-1.5 text-sm text-cream/55">
-          {busNotes.map((note) => (
-            <div key={note.code} className="flex gap-2">
-              <dt className="shrink-0 font-mono font-bold text-gold-300">
-                {note.code}
-              </dt>
-              <dd>– {note.description}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="mb-5 rounded-2xl bg-pine-900 p-5 text-cream sm:p-6">
+          <h3 className="mb-4 font-serif text-2xl font-semibold">Najbliższe odjazdy</h3>
+          {upcoming && now && (
+            <>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {upcoming.departures.map(({ date, time, note }) => (
+                  <li key={date + time} className="rounded-xl bg-white/5 px-4 py-3">
+                    <span className="mr-3 font-mono text-2xl font-bold text-gold-300">{time}</span>
+                    <span className="text-sm">{date === warsawDate(now) ? "Dzisiaj" : "Jutro"}, {formatDayMonthPL(date)}</span>
+                    {note.includes("M") && <p className="mt-1 font-semibold">Tylko do dworca w Mińsku Mazowieckim</p>}
+                    {note.includes("S") && <p className="mt-1 text-sm text-cream/80">Tylko w dni nauki szkolnej</p>}
+                  </li>
+                ))}
+              </ul>
+              {upcoming.specialDate && (
+                <p className="mt-3">Rozkład na {formatDayMonthPL(upcoming.specialDate)} sprawdź w{" "}
+                  <a href="https://bags.com.pl/aktualnosci/" className="text-gold-300 underline">komunikatach BAGS</a>.
+                </p>
+              )}
+            </>
+          )}
+          <p className="mt-4 text-sm text-cream/75">Godziny według rozkładu.{" "}
+            <a href={busGpsUrl} className="text-gold-300 underline underline-offset-2">Śledź autobus na żywo</a>
+          </p>
+        </div>
+
+        <details className="rounded-2xl border border-white/15">
+          <summary className="cursor-pointer px-5 py-4 font-bold text-cream">Pełny rozkład · {direction.to}</summary>
+          <DirectionBoard direction={direction} />
+          {/* Legenda oznaczeń */}
+          <dl className="space-y-1.5 p-5 text-sm text-cream/75">
+            {busNotes.map((note) => (
+              <div key={note.code} className="flex gap-2">
+                <dt className="shrink-0 font-mono font-bold text-gold-300">
+                  {note.code}
+                </dt>
+                <dd>– {note.description}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
 
         <p className="mt-5 text-sm text-cream/70">
           Kursy w Wigilię, Wielką Sobotę i sylwestra sprawdź w{" "}
@@ -124,15 +168,6 @@ export function Transport() {
             className="font-medium text-gold-300/90 underline underline-offset-2 hover:text-gold-300"
           >
             bags.com.pl
-          </a>
-          {" · "}
-          <a
-            href={busGpsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-gold-300/90 underline underline-offset-2 hover:text-gold-300"
-          >
-            śledź autobus na żywo
           </a>
         </p>
       </div>

@@ -8,6 +8,7 @@ export type Place = {
   distance?: string;
   image?: string;
   sourceUrl?: string;
+  address?: string;
 };
 
 export const nearbyPlaces: Place[] = [
@@ -20,10 +21,11 @@ export const nearbyPlaces: Place[] = [
   },
   {
     name: "Społeczne Muzeum Konstantego Laszczki w Dobrem",
+    address: "ul. Kościuszki 2, 05-307 Dobre",
     category: "culture",
     icon: "🏛️",
     description:
-      "Przy ul. Kościuszki 2 można poznać twórczość rzeźbiarza Konstantego Laszczki. Muzeum pokazuje także swoje zbiory w galerii internetowej.",
+      "W muzeum można poznać twórczość rzeźbiarza Konstantego Laszczki. Muzeum pokazuje także swoje zbiory w galerii internetowej.",
     sourceUrl: "https://muzeumlaszczka.pl/pl/kontakt/",
   },
   {
@@ -59,7 +61,9 @@ export const nearbyPlaces: Place[] = [
     distance: "~10 km",
   },
   {
-    name: "Biblioteka Publiczna Gminy Jakubów",
+    name: "Gminna Biblioteka Publiczna w Jakubowie – Jakuboteka",
+    address: "ul. Mińska 15, 05-306 Jakubów",
+    sourceUrl: "https://jakubow.pl/gmina/jednostki-organizacyjne/",
     category: "kids",
     icon: "📚",
     description:
