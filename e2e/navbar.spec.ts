@@ -22,7 +22,7 @@ for (const width of WIDTHS) {
       const bar = header.firstElementChild;
       const logo = header.querySelector('a[href="/"]');
       const moreBtn = header.querySelector(
-        'button[aria-label="Więcej odnośników"]',
+        'nav button[aria-expanded]',
       );
       const inlineNavLinks = header.querySelectorAll("nav a");
 
@@ -66,3 +66,22 @@ for (const width of WIDTHS) {
     ).toBe(true);
   });
 }
+
+test("mobile menu prioritizes everyday services and opens the calendar", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.clock.setFixedTime(new Date("2027-02-05T12:00:00+01:00"));
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Nawigacja główna" });
+  const menu = nav.getByRole("button", { name: "Menu", exact: true });
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(nav.getByRole("link")).toHaveCount(0);
+  await expect(page.locator(".village-hero a[href='#kalendarz']:visible")).toHaveCount(0);
+  await menu.click();
+  const links = nav.getByRole("link");
+  await expect(links.nth(0)).toHaveText("Odpady");
+  await expect(links.nth(1)).toHaveText("Autobusy");
+  await expect(links.last()).toHaveText("Pomoc sąsiedzka");
+  await nav.getByRole("link", { name: "Kalendarz" }).click();
+  await expect(page).toHaveURL(/#kalendarz$/);
+  await expect(menu).toHaveAttribute("aria-expanded", "false");
+});

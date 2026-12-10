@@ -34,16 +34,14 @@ export type NavLink = { href: string; label: string; badge?: string };
 
 // Hrefs are absolute ("/#...") so the anchors also work from any subpage;
 // on the home page the browser just scrolls.
-// "Pomoc sąsiedzka" is listed first so the priority nav shows it whenever
-// there's room; on the tightest screens it falls back into the `»` menu.
 export const navLinks: NavLink[] = [
-  { href: "/#sasiedzka-pomoc", label: "Pomoc sąsiedzka" },
-  { href: "/#aktualnosci", label: "Aktualności" },
-  { href: "/#historia", label: "Historia" },
-  { href: "/#miejsca", label: "W okolicy" },
-  { href: "/#kalendarz", label: "Kalendarz" },
+  { href: "/#odpady", label: "Odpady" },
   { href: "/#transport", label: "Autobusy" },
-  { href: "/#odpady", label: "Śmieci" },
-  { href: "/#inwestycje", label: "Inwestycje" },
+  { href: "/#kalendarz", label: "Kalendarz" },
+  { href: "/#aktualnosci", label: "Aktualności" },
   { href: "/#kontakty", label: "Kontakty" },
+  { href: "/#miejsca", label: "W okolicy" },
+  { href: "/#inwestycje", label: "Inwestycje" },
+  { href: "/#historia", label: "Historia" },
+  { href: "/#sasiedzka-pomoc", label: "Pomoc sąsiedzka" },
 ];

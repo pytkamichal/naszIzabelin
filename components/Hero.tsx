@@ -264,12 +264,6 @@ export function Hero() {
 
         <div className="autumn-actions">
           <a href="#o-wsi" className="autumn-primary-link">Poznaj naszą wieś <Icon name="arrow-right" className="h-4 w-4" /></a>
-          <a href="#kalendarz" className="autumn-secondary-link">Co słychać w okolicy <span aria-hidden>↗</span></a>
-        </div>
-
-        <div className="winter-actions">
-          <a href="#kalendarz"><Icon name="calendar" className="h-4 w-4" /> Kalendarz wsi</a>
-          <a href="#sasiedzka-pomoc">Pomoc sąsiedzka <Icon name="arrow-right" className="h-4 w-4" /></a>
         </div>
 
         {/* Village motto */}

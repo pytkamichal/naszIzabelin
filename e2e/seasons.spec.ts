@@ -171,7 +171,7 @@ test.describe("seasonal theming — mobile layout integrity", () => {
           if (!el) return null;
           const bar = el.firstElementChild!.getBoundingClientRect();
           const logo = el.querySelector('a[href="/"]')!.getBoundingClientRect();
-          const more = el.querySelector('button[aria-label="Więcej odnośników"]');
+          const more = el.querySelector('nav button[aria-expanded]');
           const inline = el.querySelectorAll("nav a").length;
           return {
             vw: document.documentElement.clientWidth,

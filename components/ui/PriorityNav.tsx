@@ -32,8 +32,7 @@ const GAP = 2;
 /**
  * Single-line "priority navigation": renders as many links as fit on one line
  * and tucks the overflow behind a `»` button that expands into a dropdown.
- * At very narrow widths every link ends up under `»`, so this doubles as the
- * mobile menu (no separate hamburger needed).
+ * Phones use one labelled menu containing every section.
  */
 export function PriorityNav({ links }: { links: NavLink[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -41,10 +40,14 @@ export function PriorityNav({ links }: { links: NavLink[] }) {
   const overflowRef = useRef<HTMLDivElement>(null);
 
   // How many links are shown inline; the rest go into the dropdown.
-  const [visibleCount, setVisibleCount] = useState(links.length);
+  const [visibleCount, setVisibleCount] = useState(0);
   const [open, setOpen] = useState(false);
 
   const recompute = useCallback(() => {
+    if (!window.matchMedia("(min-width: 40rem)").matches) {
+      setVisibleCount(0);
+      return;
+    }
     const container = containerRef.current;
     const measurer = measureRef.current;
     if (!container || !measurer) return;
@@ -111,7 +114,10 @@ export function PriorityNav({ links }: { links: NavLink[] }) {
       if (!overflowRef.current?.contains(e.target as Node)) setOpen(false);
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        overflowRef.current?.querySelector("button")?.focus();
+        setOpen(false);
+      }
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKey);
@@ -147,7 +153,7 @@ export function PriorityNav({ links }: { links: NavLink[] }) {
       </div>
 
       {/* Real, visible nav row */}
-      <nav className="flex items-center gap-0.5">
+      <nav aria-label="Nawigacja główna" className="flex items-center justify-end gap-0.5 sm:justify-start">
         {visible.map((link) => (
           <Link key={link.href} href={link.href} className={ITEM_CLASS}>
             {link.label}
@@ -161,27 +167,32 @@ export function PriorityNav({ links }: { links: NavLink[] }) {
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
-              aria-haspopup="menu"
-              aria-label="Więcej odnośników"
-              className={`${ITEM_CLASS} inline-flex items-center ${
+              aria-controls={open ? "nav-sections" : undefined}
+              className={`${ITEM_CLASS} max-sm:min-h-11 max-sm:border max-sm:border-white/20 max-sm:px-3.5 max-sm:text-cream ${
                 open ? "bg-white/10 text-cream" : ""
               }`}
             >
-              <Chevrons className={open ? "rotate-90" : ""} />
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" className="size-4 sm:hidden">
+                <path d={open ? "m4 4 12 12M16 4 4 16" : "M2 5h16M2 10h16M2 15h16"} />
+              </svg>
+              <span className="sm:hidden">Menu</span>
+              <span className="hidden sm:inline-flex">
+                <Chevrons className={open ? "rotate-90" : ""} />
+                <span className="sr-only">Więcej odnośników</span>
+              </span>
             </button>
 
             {open ? (
               <div
-                role="menu"
-                className="absolute right-0 top-full z-50 mt-2 min-w-[180px] rounded-2xl border border-white/10 bg-pine-950/95 p-1.5 shadow-[0_16px_48px_rgba(10,31,21,0.55)] backdrop-blur-xl"
+                id="nav-sections"
+                className="absolute right-0 top-full z-50 mt-2 max-h-[calc(100dvh-6rem)] min-w-[180px] overflow-y-auto overscroll-contain rounded-2xl border border-white/10 bg-pine-950 p-1.5 shadow-[0_16px_48px_rgba(10,31,21,0.55)] max-sm:w-60"
               >
                 {overflow.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
-                    role="menuitem"
                     onClick={() => setOpen(false)}
-                    className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-cream/80 transition hover:bg-white/10 hover:text-cream"
+                    className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-cream/80 transition hover:bg-white/10 hover:text-cream max-sm:min-h-11"
                   >
                     {link.label}
                     {link.badge ? <Badge label={link.badge} /> : null}

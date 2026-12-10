@@ -482,17 +482,6 @@ html[data-season="autumn"] .autumn-actions {
 
 .autumn-primary-link:hover { background: #ffe0a4; transform: translateY(-2px); }
 
-.autumn-secondary-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  gap: 12px;
-  color: #f3e5cf;
-  text-underline-offset: 7px;
-}
-
-.autumn-secondary-link:hover { text-decoration: underline; }
-
 html[data-season="autumn"] .hero-motto {
   position: absolute;
   right: 32px;
@@ -612,8 +601,7 @@ html[data-season="autumn"] .autumn-season-mark {
 /* Winter postcard. On phones the illustration sits below the copy, keeping
    both the text and the lit windows visible in a narrow crop. */
 .winter-landscape,
-.winter-only,
-.winter-actions { display: none; }
+.winter-only { display: none; }
 
 html[data-season="winter"] .village-hero {
   min-height: clamp(46rem, 94svh, 62rem);
@@ -649,31 +637,6 @@ html[data-season="winter"] h1 .winter-only {
 .winter-only em { display: block; color: var(--color-gold-300); }
 html[data-season="winter"] .hero-lead { max-width: 27rem; color: var(--color-cream); }
 
-html[data-season="winter"] .winter-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  margin-top: 1.75rem;
-}
-.winter-actions a {
-  display: inline-flex;
-  min-height: 44px;
-  align-items: center;
-  gap: 0.6rem;
-  color: var(--color-cream);
-  font-size: 0.9rem;
-  font-weight: 700;
-}
-.winter-actions a:first-child {
-  padding-inline: 1.2rem;
-  border-radius: 0.4rem;
-  color: var(--color-pine-950);
-  background: var(--color-gold-300);
-}
-.winter-actions a:first-child:hover { background: var(--color-cream); }
-.winter-actions a:last-child:hover { text-decoration: underline; text-underline-offset: 0.25em; }
-
 html[data-season="winter"] header > div {
   background-color: rgb(16 31 52 / 94%);
   border-color: rgb(160 195 223 / 30%);
@@ -699,7 +662,6 @@ html[data-season="winter"] #historia {
   html[data-season="winter"] .hero-content { padding-block: 7.5rem 17rem; }
   html[data-season="winter"] .hero-region { max-width: 22rem; line-height: 1.6; }
   html[data-season="winter"] .hero-lead { margin-top: 1.1rem; }
-  html[data-season="winter"] .winter-actions { gap: 0.25rem 1rem; margin-top: 1rem; }
 }
 
 /* --- Hero: fireflies over the evening field -------------------------------- */
